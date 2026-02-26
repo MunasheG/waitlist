@@ -1,3 +1,4 @@
+import random
 class Node:
     def __init__(self, initdata):
         self.data = initdata
@@ -7,6 +8,10 @@ class Queue:
     def __init__(self):
         self.head = None
         self.size = 0
+        
+    def __str__(self):
+        print(f"First name: " + {self.first} + "Last name: " + {self.last}
+              + "Student Id: " + {self.sid})
 
     def add(self, item):
         new_node = Node(item)
@@ -42,10 +47,39 @@ class Queue:
     def __repr__(self):
         return_str = "Queue object: "
         for node in self:
-            return_str = return_str + node.data + " -- "
+            return_str += str(node.data)
         return return_str
     def __str__(self):
         return_str = "Queue object: "
         for node in self:
-            return_str = return_str + node.data
+            return_str += str(node.data)
         return return_str
+    
+class Students:
+    def __init__(self, first, last, sid):
+        self.first = first
+        self.last = last
+        self.sid = random.randint(1000,9999)
+    def __str__(self):
+        return f"{self.first} {self.last} (ID: {self.sid})"
+    def __repr__(self):
+        return self.__str__()
+
+if __name__ == '__main__' :
+
+    student1 = Students(first = "Munashe", last = "Gwashavanhu", sid = random.randint(1000,9999)) 
+    student2 = Students(first = "Daniel", last = "Alvarez", sid = random.randint(1000,9999))
+    student3 = Students(first = "Marcus", last = "Aurelius", sid = random.randint(1000,9999))
+
+   
+    waitlist = Queue()
+
+    waitlist.add(student1)
+    waitlist.add(student2)
+    waitlist.add(student3)
+
+    print(waitlist)
+
+    while waitlist.size > 0:
+        waitlist.pop_left()
+        print(waitlist)
